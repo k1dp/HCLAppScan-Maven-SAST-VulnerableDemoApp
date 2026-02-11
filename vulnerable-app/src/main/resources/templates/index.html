@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- VULNERABILITY: No Content-Security-Policy meta tag -->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Vulnerable App - Home</title>
+    <!-- VULNERABILITY: No X-Frame-Options - clickjacking possible -->
+    <!-- VULNERABILITY: Loading scripts from untrusted CDN without SRI -->
+    <script src="http://cdn.example-unsecure.com/jquery.js"></script>
+</head>
+<body>
+<h1>Welcome to Vulnerable Demo App</h1>
+
+<!-- VULNERABILITY: Exposing version and internal info -->
+<p>Version: <span th:text="${appVersion}"></span></p>
+<p>DB: <span th:text="${dbUrl}"></span></p>
+
+<nav>
+    <ul>
+        <li><a href="/search">Search</a></li>
+        <li><a href="/comment">Post Comment</a></li>
+        <li><a href="/debug">Debug Info</a></li>
+        <li><a href="/admin/config">Admin Config</a></li>
+        <li><a href="/actuator">Actuator (Monitoring)</a></li>
+    </ul>
+</nav>
+
+<h2>API Endpoints</h2>
+<ul>
+    <li>GET /api/users/all - All users (no auth)</li>
+    <li>GET /api/users/search?username=INJECT_HERE - SQL Injection</li>
+    <li>POST /api/users/login - SQL Injection login bypass</li>
+    <li>GET /api/products/find?name=XSS_HERE - XSS reflection</li>
+    <li>GET /admin/config - Secrets disclosure</li>
+    <li>GET /admin/env - Environment variables</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Debug Information</title>
+</head>
+<body>
+<h1>Debug Page</h1>
+<!-- VULNERABILITY: Debug endpoint exposed in production (Security Misconfiguration) -->
+<!-- VULNERABILITY: Exposes sensitive system information -->
+
+<h2>System Information</h2>
+<table border="1">
+    <tr><td>Java Version</td><td th:text="${javaVersion}"></td></tr>
+    <tr><td>OS Name</td><td th:text="${osName}"></td></tr>
+    <tr><td>Working Directory</td><td th:text="${userDir}"></td></tr>
+</table>
+
+<!-- VULNERABILITY: Sensitive Information Disclosure - all environment variables -->
+<h2>Environment Variables</h2>
+<pre th:utext="${envVars}"></pre>
+
+<!-- VULNERABILITY: XSS via debug info parameter -->
+<h2>Debug Input</h2>
+<div th:utext="${debugInfo}">No debug info</div>
+
+</body>
+</html>
